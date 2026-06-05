@@ -1,0 +1,39 @@
+<h2>Countries</h2>
+
+<div *ngIf="message" [class]="isError ? 'error' : 'success'">{{ message }}</div>
+
+<div class="form-group">
+  <label>Country Name</label>
+  <input type="text" [(ngModel)]="formData.countryName" placeholder="Country Name" />
+</div>
+<div class="form-group">
+  <label>Country Code</label>
+  <input type="text" [(ngModel)]="formData.countryCode" placeholder="e.g. IN, US" />
+</div>
+<button (click)="saveCountry()">{{ isEditing ? 'Update' : 'Add' }} Country</button>
+<button *ngIf="isEditing" (click)="resetForm()">Cancel</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Country Name</th>
+      <th>Code</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of countries">
+      <td>{{ c.countryId }}</td>
+      <td>{{ c.countryName }}</td>
+      <td>{{ c.countryCode }}</td>
+      <td>
+        <button (click)="editCountry(c)">Edit</button>
+        <button (click)="deleteCountry(c.countryId)">Delete</button>
+      </td>
+    </tr>
+    <tr *ngIf="countries.length === 0">
+      <td colspan="4">No countries found.</td>
+    </tr>
+  </tbody>
+</table>

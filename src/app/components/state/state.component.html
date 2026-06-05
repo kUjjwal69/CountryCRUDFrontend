@@ -1,0 +1,42 @@
+<h2>States</h2>
+
+<div *ngIf="message" [class]="isError ? 'error' : 'success'">{{ message }}</div>
+
+<div class="form-group">
+  <label>State Name</label>
+  <input type="text" [(ngModel)]="formData.stateName" placeholder="State Name" />
+</div>
+<div class="form-group">
+  <label>Country</label>
+  <select [(ngModel)]="formData.countryId">
+    <option value="0" disabled>-- Select Country --</option>
+    <option *ngFor="let c of countries" [value]="c.countryId">{{ c.countryName }}</option>
+  </select>
+</div>
+<button (click)="saveState()">{{ isEditing ? 'Update' : 'Add' }} State</button>
+<button *ngIf="isEditing" (click)="resetForm()">Cancel</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>State Name</th>
+      <th>Country</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of states">
+      <td>{{ s.stateId }}</td>
+      <td>{{ s.stateName }}</td>
+      <td>{{ getCountryName(s.countryId) }}</td>
+      <td>
+        <button (click)="editState(s)">Edit</button>
+        <button (click)="deleteState(s.stateId)">Delete</button>
+      </td>
+    </tr>
+    <tr *ngIf="states.length === 0">
+      <td colspan="4">No states found.</td>
+    </tr>
+  </tbody>
+</table>
